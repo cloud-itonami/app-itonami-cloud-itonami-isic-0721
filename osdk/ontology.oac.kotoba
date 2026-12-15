@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-0721
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.uraniumthoriumoreminingops.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-0721")
+  (:iri-base "https://itonami.cloud/ns/uranium-thorium-ore-mining-ops#")
+
+  (class :uranium-thorium-ore-mining-ops/OreDeposit
+    (:extends [:kotoba/Resource])
+    (:implements [:uranium-thorium-ore-mining-ops/DomainGovernedArtifact])
+    (:primary-key :uranium-thorium-ore-mining-ops/entityId)
+    (:required [:uranium-thorium-ore-mining-ops/entityId :uranium-thorium-ore-mining-ops/depositName :uranium-thorium-ore-mining-ops/oreType :uranium-thorium-ore-mining-ops/reservesTonnes :uranium-thorium-ore-mining-ops/gradePercent :uranium-thorium-ore-mining-ops/discoveryDate :uranium-thorium-ore-mining-ops/extractionActive])
+    (:invariant "An OreDeposit must be linked to exactly one MineSite and must have at least one ExtractionPhase before any ConcentrateBatch can be produced.")
+    (:meaning "governor"))
+
+  (class :uranium-thorium-ore-mining-ops/MineSite
+    (:extends [:kotoba/Resource])
+    (:implements [:uranium-thorium-ore-mining-ops/DomainGovernedArtifact])
+    (:primary-key :uranium-thorium-ore-mining-ops/entityId)
+    (:required [:uranium-thorium-ore-mining-ops/entityId :uranium-thorium-ore-mining-ops/siteName :uranium-thorium-ore-mining-ops/siteCode :uranium-thorium-ore-mining-ops/latitude :uranium-thorium-ore-mining-ops/longitude :uranium-thorium-ore-mining-ops/permitExpiry :uranium-thorium-ore-mining-ops/radiationZoneActive])
+    (:invariant "ExtractionPhase records must follow the sequence intake→advise→govern→decide→commit/hold with humanApprovalRequired=true enforced at the dec")
+    (:meaning "state-graph"))
+
+  (class :uranium-thorium-ore-mining-ops/ExtractionPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:uranium-thorium-ore-mining-ops/DomainGovernedArtifact])
+    (:primary-key :uranium-thorium-ore-mining-ops/entityId)
+    (:required [:uranium-thorium-ore-mining-ops/entityId :uranium-thorium-ore-mining-ops/phaseName :uranium-thorium-ore-mining-ops/startedAt :uranium-thorium-ore-mining-ops/completedAt :uranium-thorium-ore-mining-ops/humanApprovalRequired :uranium-thorium-ore-mining-ops/governorDecision :uranium-thorium-ore-mining-ops/sequenceOrder])
+    (:invariant "No ConcentrateBatch may be dispatched if any associated RadiationSafetyRecord shows exceeded=true without a corresponding remediation entry")
+    (:meaning "safety-gate"))
+
+  (class :uranium-thorium-ore-mining-ops/ConcentrateBatch
+    (:extends [:kotoba/Resource])
+    (:implements [:uranium-thorium-ore-mining-ops/DomainGovernedArtifact])
+    (:primary-key :uranium-thorium-ore-mining-ops/entityId)
+    (:required [:uranium-thorium-ore-mining-ops/entityId :uranium-thorium-ore-mining-ops/batchCode :uranium-thorium-ore-mining-ops/netMassKg :uranium-thorium-ore-mining-ops/uraniumContentPercent :uranium-thorium-ore-mining-ops/thoriumContentPercent :uranium-thorium-ore-mining-ops/radiationLevelBq :uranium-thorium-ore-mining-ops/qaPassed])
+    (:invariant "Every EnvironmentalStewardshipLog with remediationRequired=true must have a remediationDeadline that has not been exceeded before the associ")
+    (:meaning "audit-ledger"))
+
+  (class :uranium-thorium-ore-mining-ops/RadiationSafetyRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:uranium-thorium-ore-mining-ops/DomainGovernedArtifact])
+    (:primary-key :uranium-thorium-ore-mining-ops/entityId)
+    (:required [:uranium-thorium-ore-mining-ops/entityId :uranium-thorium-ore-mining-ops/recordType :uranium-thorium-ore-mining-ops/measuredDoseMicroSievert :uranium-thorium-ore-mining-ops/doseLimitMicroSievert :uranium-thorium-ore-mining-ops/exceeded :uranium-thorium-ore-mining-ops/recordedAt :uranium-thorium-ore-mining-ops/complianceStatus])
+    (:invariant "Each ConcentrateBatch must be traceable to exactly one ExtractionPhase, which in turn links to an OreDeposit and its parent MineSite, ensuri")
+    (:meaning "traceability"))
+
+  (class :uranium-thorium-ore-mining-ops/EnvironmentalStewardshipLog
+    (:extends [:kotoba/Resource])
+    (:implements [:uranium-thorium-ore-mining-ops/DomainGovernedArtifact])
+    (:primary-key :uranium-thorium-ore-mining-ops/entityId)
+    (:required [:uranium-thorium-ore-mining-ops/entityId :uranium-thorium-ore-mining-ops/logCategory :uranium-thorium-ore-mining-ops/impactLevel :uranium-thorium-ore-mining-ops/remediationRequired :uranium-thorium-ore-mining-ops/remediationDeadline :uranium-thorium-ore-mining-ops/loggedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An environmental monitoring and stewardship log entry tracking ecological impact, remediation, and regulatory commitments at mine sites."))
+
+  (relation :uranium-thorium-ore-mining-ops/siteContainsDeposit
+    (:from :uranium-thorium-ore-mining-ops/MineSite)
+    (:to :uranium-thorium-ore-mining-ops/OreDeposit)
+    (:foreign-key :uranium-thorium-ore-mining-ops/entityId))
+
+  (relation :uranium-thorium-ore-mining-ops/depositHasExtractionPhase
+    (:from :uranium-thorium-ore-mining-ops/OreDeposit)
+    (:to :uranium-thorium-ore-mining-ops/ExtractionPhase)
+    (:foreign-key :uranium-thorium-ore-mining-ops/entityId))
+
+  (relation :uranium-thorium-ore-mining-ops/extractionPhaseYieldsBatch
+    (:from :uranium-thorium-ore-mining-ops/ExtractionPhase)
+    (:to :uranium-thorium-ore-mining-ops/ConcentrateBatch)
+    (:foreign-key :uranium-thorium-ore-mining-ops/entityId))
+
+  (relation :uranium-thorium-ore-mining-ops/siteHasSafetyRecord
+    (:from :uranium-thorium-ore-mining-ops/MineSite)
+    (:to :uranium-thorium-ore-mining-ops/RadiationSafetyRecord)
+    (:foreign-key :uranium-thorium-ore-mining-ops/entityId))
+
+  (relation :uranium-thorium-ore-mining-ops/siteHasStewardshipLog
+    (:from :uranium-thorium-ore-mining-ops/MineSite)
+    (:to :uranium-thorium-ore-mining-ops/EnvironmentalStewardshipLog)
+    (:foreign-key :uranium-thorium-ore-mining-ops/entityId))
+
+  (action :uranium-thorium-ore-mining-ops/register-ore-deposit
+    (:target :uranium-thorium-ore-mining-ops/OreDeposit)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a newly discovered uranium or thorium ore deposit into the ontology with initial reserve estimates and grade data."))
+
+  (action :uranium-thorium-ore-mining-ops/initiate-extraction-phase
+    (:target :uranium-thorium-ore-mining-ops/ExtractionPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new extraction phase record and advances the StateGraph pipeline from intake through the current phase."))
+
+  (action :uranium-thorium-ore-mining-ops/approve-governor-decision
+    (:target :uranium-thorium-ore-mining-ops/ExtractionPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records human-approval of a governor decision at the interrupt point in the intake→advise→govern→decide→commit/hold pipeline."))
+
+  (action :uranium-thorium-ore-mining-ops/log-radiation-measurement
+    (:target :uranium-thorium-ore-mining-ops/RadiationSafetyRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a radiation dose measurement against regulatory limits and flags any exceedances for immediate review."))
+
+  (action :uranium-thorium-ore-mining-ops/dispatch-concentrate-batch
+    (:target :uranium-thorium-ore-mining-ops/ConcentrateBatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a quality-assured concentrate batch as dispatched for shipment, recording the dispatch timestamp and batch code."))
+
+  (action :uranium-thorium-ore-mining-ops/file-environmental-stewardship-entry
+    (:target :uranium-thorium-ore-mining-ops/EnvironmentalStewardshipLog)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Files an environmental monitoring entry with impact assessment and triggers remediation workflow if required."))
+
+)
