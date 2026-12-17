@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { OreDeposit } from './OreDeposit.js';
-import type { RadiationSafetyRecord } from './RadiationSafetyRecord.js';
-import type { EnvironmentalStewardshipLog } from './EnvironmentalStewardshipLog.js';
+import type { Isic0721ConceptNode } from './Isic0721ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,29 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace MineSite {
+export namespace Isic0721CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'latitude'
-    | 'longitude'
-    | 'permitExpiry'
-    | 'radiationZoneActive'
-    | 'siteCode'
-    | 'siteName'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly deposits: OreDeposit.ObjectSet;
-    readonly safetyRecords: RadiationSafetyRecord.ObjectSet;
-    readonly stewardshipLogs: EnvironmentalStewardshipLog.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic0721ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -49,15 +58,15 @@ export namespace MineSite {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -73,39 +82,33 @@ export namespace MineSite {
     /**
      *   property status: active
      *
-     *   display name: 'Latitude'
+     *   display name: 'MappingRelation'
      */
-    readonly latitude: $PropType['double'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Longitude'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly longitude: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PermitExpiry'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly permitExpiry: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RadiationZoneActive'
+     *   display name: 'TargetConceptCode'
      */
-    readonly radiationZoneActive: $PropType['boolean'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SiteCode'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly siteCode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SiteName'
-     */
-    readonly siteName: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,35 +124,35 @@ export namespace MineSite {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<MineSite, MineSite.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic0721CrosswalkEdge, Isic0721CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MineSite.Props = keyof MineSite.Props,
-  > = $Osdk.Instance<MineSite, OPTIONS, K>;
+    K extends keyof Isic0721CrosswalkEdge.Props = keyof Isic0721CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic0721CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MineSite.Props = keyof MineSite.Props,
+    K extends keyof Isic0721CrosswalkEdge.Props = keyof Isic0721CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface MineSite extends $ObjectTypeDefinition {
+export interface Isic0721CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'MineSite';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic0721CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: MineSite.ObjectSet;
-    props: MineSite.Props;
-    linksType: MineSite.Links;
-    strictProps: MineSite.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'MineSite';
-    description: 'A physical mine site where uranium or thorium ore is extracted, with associated permits, radiation-safety zones, and environmental controls.';
-    displayName: 'Mine Site';
+    objectSet: Isic0721CrosswalkEdge.ObjectSet;
+    props: Isic0721CrosswalkEdge.Props;
+    linksType: Isic0721CrosswalkEdge.Links;
+    strictProps: Isic0721CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic0721CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-0721 concepts to external registries.';
+    displayName: 'ISIC-0721 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -157,20 +160,30 @@ export interface MineSite extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      deposits: $ObjectMetadata.Link<OreDeposit, true>;
-      safetyRecords: $ObjectMetadata.Link<RadiationSafetyRecord, true>;
-      stewardshipLogs: $ObjectMetadata.Link<EnvironmentalStewardshipLog, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic0721ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,15 +193,15 @@ export interface MineSite extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,39 +217,33 @@ export interface MineSite extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Latitude'
+       *   display name: 'MappingRelation'
        */
-      latitude: $PropertyDef<'double', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Longitude'
+       *   display name: 'OntologyVerificationState'
        */
-      longitude: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PermitExpiry'
+       *   display name: 'RepositoryAnchorId'
        */
-      permitExpiry: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RadiationZoneActive'
+       *   display name: 'TargetConceptCode'
        */
-      radiationZoneActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SiteCode'
+       *   display name: 'TargetSchemeCode'
        */
-      siteCode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SiteName'
-       */
-      siteName: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -250,21 +257,21 @@ export interface MineSite extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.MineSite';
+    rid: 'ri.Isic0721CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const MineSite = {
+export const Isic0721CrosswalkEdge = {
   type: 'object',
-  apiName: 'MineSite',
+  apiName: 'Isic0721CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.MineSite',
+    rid: 'ri.Isic0721CrosswalkEdge',
   },
-} satisfies MineSite & { internalDoNotUseMetadata: { rid: string } } as MineSite;
+} satisfies Isic0721CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic0721CrosswalkEdge;
